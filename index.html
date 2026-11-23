@@ -1313,7 +1313,7 @@ async function findCoverAniList(title){
   }catch(e){console.error("AniList error:",e);return null}
 }
 
-async function findCoverJikan(title){
+async function findCoverJikan(title,noSeasons){
   try{
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),15000);
@@ -1339,7 +1339,7 @@ async function findCoverJikan(title){
     const episodes=best.episodes||0;
     const malId=best.mal_id;
     let seasons=null;
-    if(malId){
+    if(malId&&!noSeasons){
       seasons=await findSeasons(title);
     }
     console.log("🖼️ Portada Tenrai:", title, "->", best.title, "| Categorías:", cats.join(", "), "| Episodios:", episodes, "| Temporadas:", seasons?seasons.length:"N/A", "| Estado:", best.status||"?");
@@ -1377,6 +1377,9 @@ async function findCoverKitsu(title){
   }catch(e){return null}
 }
 
+let shikiMalCache=null;
+function shikiCacheGet(){if(shikiMalCache)return shikiMalCache;try{shikiMalCache=JSON.parse(localStorage.getItem("anime-shiki")||"{}")}catch(e){shikiMalCache={}}return shikiMalCache}
+function shikiCacheSet(k,v){const c=shikiCacheGet();c[k]=v;try{localStorage.setItem("anime-shiki",JSON.stringify(c))}catch(e){}}
 async function findCoverShikimori(title,malHint){
   try{
     const controller=new AbortController();
@@ -1384,46 +1387,47 @@ async function findCoverShikimori(title,malHint){
     const r=await fetch("https://shikimori.io/api/graphql",{
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({query:"query($s:String!){animes(search:$s,limit:5){id name malId english russian poster{originalUrl} airedOn{year}}}",variables:{s:title}}),
+      body:JSON.stringify({query:"query($s:String!){animes(search:$s,limit:10){id name malId english russian kind poster{originalUrl} airedOn{year}}}",variables:{s:title}}),
       signal:controller.signal
     });
     clearTimeout(timeout);
     if(!r||!r.ok)return null;
     const list=((await r.json()).data||{}).animes||[];
     const hint=malHint!=null&&malHint!==""?String(malHint):null;
+    const ck=hint?"m"+hint:null;if(ck&&shikiCacheGet()[ck]!==undefined)return shikiCacheGet()[ck]||null;
     let best=null,bestScore=0;
     for(const a of list){
-      if(!a||!a.poster||!a.poster.originalUrl)continue;
+      if(!a||!a.poster||!a.poster.originalUrl)continue;if(a.kind==="music"||a.kind==="pv"||a.kind==="cm")continue;
       let score;
       if(hint&&a.malId!=null&&String(a.malId)===hint)score=2;
-      else score=Math.max(similarity(title,a.name||""),similarity(title,a.english||""),similarity(title,a.russian||""));
+      else if(!hint)score=Math.max(similarity(title,a.name||""),similarity(title,a.english||""),similarity(title,a.russian||""));else score=-1;
       if(score>bestScore){bestScore=score;best=a}
     }
-    if(!best||bestScore<0.3){console.log("Shikimori: sin coincidencia para",title);return null}
+    if(!best||bestScore<0.3){if(ck)shikiCacheSet(ck,null);console.log("Shikimori: sin coincidencia para",title);return null}
     console.log("Portada Shikimori:",title,"->",best.name||best.english||"?","| score:",bestScore.toFixed(2),"| mal:",best.malId||"?");
-    return {cv:best.poster.originalUrl,name:best.name||best.english||null,year:best.airedOn?best.airedOn.year:null,mal:best.malId||null};
+    const out={cv:best.poster.originalUrl,name:best.name||best.english||null,year:best.airedOn?best.airedOn.year:null,mal:best.malId||null};if(ck)shikiCacheSet(ck,out);return out;
   }catch(e){return null}
 }
-async function applyShikiCover(r,s){
-  if(r&&r.cv){const sh=await findCoverShikimori(s,r.mal||null);if(sh&&sh.cv){r.cv=sh.cv;if(!r.mal&&sh.mal)r.mal=sh.mal;if(!r.year&&sh.year)r.year=sh.year}}
+async function applyShikiCover(r,s,hint){
+  if(r&&r.cv){const sh=await findCoverShikimori(s,r.mal||hint||null);if(sh&&sh.cv){r.cv=sh.cv;if(!r.mal&&sh.mal)r.mal=sh.mal;if(!r.year&&sh.year)r.year=sh.year}}
   return r;
 }
-async function findCover(title){
+async function findCover(title,malHint,noSeasons){
   lastAirFound=false;lastYearFound=null;lastMalId=null;
   const normalized=normalizeTitle(title);
   const expanded=ABBREVIATIONS[normalized]||title;
-  const searches=[expanded,expanded+" anime",expanded.replace(/ /g,""),title,title+" anime",title.replace(/ /g,"")];
+  const searches=[...new Set([expanded,expanded+" anime",expanded.replace(/ /g,""),title,title+" anime",title.replace(/ /g,"")])];
   for(const s of searches){
-    let r=await findCoverJikan(s);
-    if(r&&r.cv){r=await applyShikiCover(r,s);lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
+    let r=await findCoverJikan(s,noSeasons);
+    if(r&&r.cv){r=await applyShikiCover(r,s,malHint);lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
     await new Promise(r=>setTimeout(r,500));
     r=await findCoverAniList(s);
-    if(r&&r.cv){r=await applyShikiCover(r,s);lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
+    if(r&&r.cv){r=await applyShikiCover(r,s,malHint);lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
     await new Promise(r=>setTimeout(r,500));
     r=await findCoverKitsu(s);
-    if(r&&r.cv){r=await applyShikiCover(r,s);lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
+    if(r&&r.cv){r=await applyShikiCover(r,s,malHint);lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
     await new Promise(r=>setTimeout(r,500));
-    r=await findCoverShikimori(s);
+    r=await findCoverShikimori(s,malHint);
     if(r&&r.cv){lastAirFound=!!r.air;lastYearFound=r.year||null;lastMalId=r.mal||null;return r}
     await new Promise(r=>setTimeout(r,500));
   }
@@ -1439,7 +1443,7 @@ $("bFind").onclick=async()=>{
   bf.classList.add("loading");bf.textContent="⏳ Buscando…";
   yearFound=null;malFound=null;episodesFound=null;categoriesFound=null;seasonsFound=null;airingFound=false;
   let foundAny=false;
-  const r=await findCover(t);
+  const r=await findCover(t,editId!=null?(items.find(x=>x.id===editId)||{}).mal:null);
   if(r&&r.cv){
     foundAny=true;
     cover=r.cv;coverManual=false;if(r.cats)categoriesFound=r.cats;if(r.episodes)episodesFound=r.episodes;if(r.seasons){seasonsFound=r.seasons;seasonsPartialFound=lastSeasonsPartial};if(r.year)yearFound=r.year;if(r.mal)malFound=r.mal;prev();
@@ -1627,7 +1631,7 @@ async function fetchAllCovers(){
       }
       updateMsg(a);const w0=Date.now();
       try{
-        const r=await findCover(a.t);
+        const r=await findCover(a.t,a.mal||null,coverOnly);
         if(r){
           if(r.cv&&!a.cvManual){
             a.cv=r.cv;a.shikiTried=true;
@@ -1861,7 +1865,7 @@ $("bGo").onclick=async()=>{
     const a=added[k];
     $("bMsg").textContent=`Buscando ${k+1}/${added.length}: ${a.t}…${k>=2?` · ~${fmtDur((Date.now()-impT0)/k*(added.length-k))} restantes`:""}`;
     try{
-      const r=await findCover(a.t);
+      const r=await findCover(a.t,a.mal||null);
       if(r){
         if(r.cv){a.cv=r.cv;a.cvManual=false;ok++}
         if(r.cats&&r.cats.length>0)a.cats=r.cats;
