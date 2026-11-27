@@ -18,7 +18,7 @@
 *{box-sizing:border-box;transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .15s ease,opacity .2s ease}
 html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
 body{padding:0 14px 96px;max-width:760px;margin:0 auto;padding-top:140px;padding-top:calc(140px + env(safe-area-inset-top,0px))}
-.header{position:fixed;top:0;left:0;right:0;z-index:10;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.08);padding:12px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px));max-width:760px;margin:0 auto}
+.header{position:fixed;top:0;left:0;right:0;z-index:10;background:var(--bg);box-shadow:0 2px 8px rgba(0,0,0,.08);padding: 0px 14px;padding-top:calc(12px + env(safe-area-inset-top,0px));max-width:760px;margin:0 auto}
 .header-content{max-width:760px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .header-left{flex:1}
 h1{font-size:18px;margin:0 0 2px}
@@ -127,6 +127,44 @@ textarea{min-height:140px}
 .suggestion:hover{background:var(--bd)}
 .suggestion .title{font-weight:600;font-size:13px}
 .suggestion .subtitle{font-size:11px;color:var(--mu);margin-top:2px}
+.seasonal-grid{display:flex;flex-direction:column;gap:10px;margin-top:20px;transition:opacity .3s ease,transform .3s ease}
+.seasonal-it{background:var(--card);border:1px solid var(--bd);border-radius:12px;overflow:hidden;display:flex;gap:12px;padding:10px;cursor:pointer;transition:all .25s ease}
+.seasonal-it:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.1);border-color:var(--ac)}
+.seasonal-it:active{transform:translateY(0)}
+.seasonal-cv{width:70px;aspect-ratio:2/3;border-radius:8px;background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;font-weight:700;flex-shrink:0;position:relative}
+.seasonal-cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:8px}
+.seasonal-meta{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.seasonal-title{font-size:14px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:4px}
+.seasonal-info{font-size:11px;color:var(--mu);display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-bottom:6px}
+.seasonal-tag{background:rgba(var(--ac-rgb),.15);color:var(--ac);padding:2px 6px;border-radius:6px;font-size:10px;font-weight:500}
+.seasonal-ep{background:rgba(0,0,0,.7);color:#fff;padding:2px 6px;border-radius:6px;font-size:10px;font-weight:600}
+.seasonal-genres{font-size:10px;color:var(--mu);display:-webkit-box;-webkit-line-clamp:1;line-clamp:1;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:8px}
+.seasonal-actions{display:flex;gap:8px}
+.seasonal-btn{flex:1;border:0;border-radius:8px;padding:8px 12px;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s ease}
+.seasonal-btn.add{background:var(--ac);color:var(--ac-ink)}
+.seasonal-btn.add:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.seasonal-btn.add:active{transform:translateY(0) scale(.97)}
+.seasonal-btn.info{background:rgba(148,163,184,.18);color:var(--tx);border:1px solid rgba(148,163,184,.45)}
+.seasonal-btn.info:hover{background:rgba(148,163,184,.28);transform:translateY(-1px)}
+.seasonal-btn.info:active{transform:translateY(0) scale(.97)}
+.seasonal-tabs{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.seasonal-tabs-row{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;padding-top:5px;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch}
+.seasonal-tabs-row::-webkit-scrollbar{display:none}
+.seasonal-tab{border:1px solid var(--bd);background:var(--card);border-radius:16px;padding:6px 14px;font-size:12px;white-space:nowrap;cursor:pointer;transition:all .2s ease;user-select:none;flex-shrink:0}
+.seasonal-tab:hover{border-color:var(--ac);transform:translateY(-1px)}
+.seasonal-tab.on{background:var(--ac);color:var(--ac-ink);border-color:var(--ac)}
+.seasonal-dropdown{position:relative;display:inline-block;width:100px}
+.seasonal-select{appearance:none;background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:6px 28px 6px 12px;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s ease;color:var(--tx);min-width:80px}
+.seasonal-select:hover{border-color:var(--ac);transform:translateY(-1px)}
+.seasonal-select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 3px rgba(var(--ac-rgb),.15)}
+.seasonal-select-wrapper{position:relative;display:inline-block;width: 90%;}
+.seasonal-select-wrapper::after{content:"▼";position:absolute;right:10px;top:50%;transform:translateY(-50%);font-size:8px;color:var(--mu);pointer-events:none;transition:color .2s ease}
+.seasonal-select-wrapper:hover::after{color:var(--ac)}
+.seasonal-dropdown select{appearance:none;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:5px 22px 5px 10px;font-size:11px;font-weight:500;cursor:pointer;transition:all .2s ease;color:var(--tx);width:100%;height:30px}
+.seasonal-dropdown select:hover{border-color:var(--ac);transform:translateY(-1px)}
+.seasonal-dropdown select:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 2px rgba(var(--ac-rgb),.15)}
+.seasonal-dropdown::after{content:"▼";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:7px;color:var(--mu);pointer-events:none;transition:color .2s ease}
+.seasonal-dropdown select:hover::after{color:var(--ac)}
 </style>
 <script>try{const t=localStorage.getItem("anime-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
@@ -152,13 +190,16 @@ textarea{min-height:140px}
       <h1>🎌 Mi Lista Anime</h1>
       <div class="sub" id="count"></div>
     </div>
+    <button class="search-btn" id="seasonalToggle" aria-label="En emisión">📺</button>
     <button class="search-btn" id="toolsToggle" aria-label="Herramientas">⚙️</button>
     <button class="search-btn" id="searchToggle" aria-label="Buscar">🔍</button>
   </div>
   <div class="tabs" id="tabs"></div>
   <div class="chips" id="chips"></div>
+  <div class="seasonal-tabs" id="seasonalTabs" style="display:none"></div>
 </div>
 <div class="grid" id="grid"></div>
+<div class="seasonal-grid" id="seasonalGrid" style="display:none"></div>
 <button class="fab" id="fab" aria-label="Añadir"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 
 <div class="ov" id="ovConfirm"><div class="sheet" style="max-width:380px">
@@ -194,7 +235,7 @@ textarea{min-height:140px}
     <button class="btn" id="bExp" style="flex:1">⬇️ Exportar</button>
   </div>
   <div class="row">
-    <button class="btn" id="bCovers" style="flex:1">🖼️ Buscar portadas para todos</button>
+    <button class="btn" id="bCovers" style="flex:1">🖼️ Buscar Datos para todos</button>
     <button class="btn dng" id="bCancelBulk" style="display:none">✕</button>
   </div>
   <label style="display:flex;align-items:center;gap:6px;margin:2px 0 0;font-size:12px;color:var(--mu);cursor:pointer">
@@ -276,11 +317,13 @@ const CATS=["Acción","Aventura","Comedia","Drama","Fantasía","Romance","Cienci
 const STS=["Visto","Viendo"];
 const GMAP={Action:"Acción",Adventure:"Aventura",Comedy:"Comedia",Drama:"Drama",Fantasy:"Fantasía",Romance:"Romance","Sci-Fi":"Ciencia ficción",Horror:"Terror","Slice of Life":"Slice of life",Sports:"Deportes",Mystery:"Misterio",Supernatural:"Fantasía",Thriller:"Misterio","Psychological":"Drama","Mecha":"Ciencia ficción",Music:"Romance",Isekai:"Isekai","Science Fiction":"Ciencia ficción","School":"Slice of life","Slice of Life":"Slice of life","Suspense":"Misterio","Super Power":"Acción","Seinen":"Drama","Shoujo":"Romance","Shounen":"Acción","Kids":"Aventura"};
 const $=id=>document.getElementById(id);
-let items=[],st=STS.includes(localStorage.getItem("anime-st"))?localStorage.getItem("anime-st"):"Visto",catSel=new Set(),editId=null,cover=null,coverManual=false,episodesFound=null,categoriesFound=null,seasonsFound=null,selSeasonId=null,sortMode="az",bulkCancel=false,yearFound=null,malFound=null;
-let airingFound=false,lastAirFound=false,lastYearFound=null,lastMalId=null,seasonsPartialFound=false,lastSeasonsPartial=false;
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+let items=[],st=STS.includes(localStorage.getItem("anime-st"))?localStorage.getItem("anime-st"):"Visto",catSel=new Set(),editId=null,cover=null,coverManual=false,episodesFound=null,categoriesFound=null,seasonsFound=null,selSeasonId=null,sortMode="az",bulkCancel=false,yearFound=null,malFound=null,seasonalMode=false,seasonalItems=[],seasonalType="now",seasonalYear=null,seasonalSeason=null,seasonalCache={},seasonalCurrentMal=null,seasonalFromInfo=false,seasonalInfoMal=null,seasonProgress={};
+let airingFound=false,lastAirFound=false,lastYearFound=null,lastMalId=null,seasonsPartialFound=false,lastSeasonsPartial=false,coverDisp=null,coverPick=null,autoCoverLoad=false,formViewWs=null;
 try{items=JSON.parse(localStorage.getItem("anime-list")||"[]")}catch(e){}
+try{seasonalCache=JSON.parse(localStorage.getItem("seasonal-cache")||"{}")}catch(e){}
 const save=()=>{try{localStorage.setItem("anime-list",JSON.stringify(items))}catch(e){appAlert("No se pudo guardar (almacenamiento lleno).")}
-  items.forEach(i=>{if(i.cv)cacheCover(i.cv)})};
+  items.forEach(i=>{if(i.cv)cacheCover(i.cv);if(i.seasons)i.seasons.forEach(s=>{if(s.cv)cacheCover(s.cv)})})};
 const hue=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
 const bg=(t,c)=>`background-image:${c?`url(${c}),`:""}linear-gradient(160deg,hsl(${hue(t)},65%,48%),hsl(${(hue(t)+50)%360},70%,30%))`;
 const ini=t=>c=>c;
@@ -290,6 +333,7 @@ let coverDb=null;
 const covOf=i=>i?coverCache[i.cv]||i.cv:null;
 const cvHtml=i=>{const c=covOf(i);return c?`<img class="cvimg" loading="lazy" src="${esc(c)}" alt="">`:esc(i.t[0].toUpperCase())};
 const curCover=()=>cover?coverCache[cover]||cover:null;
+const dispCover=()=>{const c=coverDisp||cover;return c?coverCache[c]||c:null};
 function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open("anime-covers",1);r.onupgradeneeded=()=>r.result.createObjectStore("covers");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
 async function idbLoadAll(){if(!coverDb)return;try{await new Promise(res=>{const req=coverDb.transaction("covers","readonly").objectStore("covers").openCursor();req.onsuccess=e=>{const c=e.target.result;if(c){coverCache[c.key]=c.value;c.continue()}else res()};req.onerror=()=>res()})}catch(e){}}
 async function cacheCover(url){
@@ -308,7 +352,8 @@ async function cacheCover(url){
 function swapCachedCovers(){
   document.querySelectorAll("#grid .it").forEach(el=>{
     const it=items.find(i=>i.id===el.dataset.id);
-    const c=it&&coverCache[it.cv];
+    const dc=it?dispFor(it).cv:null;
+    const c=dc&&coverCache[dc];
     if(c){const img=el.querySelector(".cvimg");if(img)img.src=c}
   });
 }
@@ -330,39 +375,63 @@ function restoreViewScroll(key,done){
   };
   tick();
 }
+function dispFor(i){
+  if(st==="Viendo"&&i.st!=="Viendo"&&hasWatchingProgress(i)&&i.seasons){
+    const ws=i.seasons.find(s=>i.seasonProgress[String(s.mal_id)]==="watching");
+    if(ws)return{...i,t:ws.name||i.t,cv:ws.cv||i.cv||null,_ws:ws};
+  }
+  return{...i,_ws:null};
+}
+const wsBadge=ws=>{
+  if(ws.air)return`<span class="episodes">En emisión</span>`;
+  const e=parseInt(ws.episodes);
+  return e?`<span class="episodes">${e===1?"película":e+" ep"}</span>`:"";
+};
+const cardHTML=i=>{
+  const d=dispFor(i);
+  const badge=d._ws?wsBadge(d._ws):cardBadges(i);
+  return`<div class="it" data-id="${i.id}"><div class="cv" style="${bg(d.t,null)};position:relative">${cvHtml(d)}${badge}</div><div class="meta"><div class="t">${esc(d.t)}</div><div class="c">${(i.cats?i.cats.join(", "):i.cat)}</div></div></div>`;
+};
 function render(animate=true){
   const vk=viewKey();
   if(lastViewKey&&lastViewKey!==vk)scrollMem[lastViewKey]=scrollY;
   const viewChanged=vk!==lastViewKey;lastViewKey=vk;scrollLock=viewChanged;
   try{localStorage.setItem("anime-st",st)}catch(e){}
   $("count").textContent=items.length+" anime en total";
-  $("tabs").innerHTML=STS.map(s=>`<div class="tab ${s===st?"on":""}" data-s="${s}">${s} (${items.filter(i=>i.st===s).length})</div>`).join("");
+  const inView=(i,s)=>i.st===s||(s==="Viendo"&&hasWatchingProgress(i));
+  $("tabs").innerHTML=STS.map(s=>`<div class="tab ${s===st?"on":""}" data-s="${s}">${s} (${items.filter(i=>inView(i,s)).length})</div>`).join("");
   const allCats=new Set();
   items.forEach(i=>{
     if(i.cats)i.cats.forEach(c=>allCats.add(c));
     if(i.cat)allCats.add(i.cat);
   });
   const isMovie=i=>i.episodes==="1"||i.episodes===1;
-  const used=["Todas",...CATS.filter(c=>items.some(i=>i.st===st&&(i.cats?i.cats.includes(c):i.cat===c)))];
-  if(items.some(i=>i.st===st&&isMovie(i)))used.push("Películas");
+  const used=["Todas",...CATS.filter(c=>items.some(i=>inView(i,st)&&(i.cats?i.cats.includes(c):i.cat===c)))];
+  if(items.some(i=>inView(i,st)&&isMovie(i)))used.push("Películas");
   [...catSel].forEach(c=>{if(!used.includes(c))used.push(c)});
   $("chips").innerHTML=used.map(c=>`<div class="chip ${(c==="Todas"?!catSel.size:catSel.has(c))?"on":""}" data-c="${c}">${c}</div>`).join("");
   const q=$("q").value.trim().toLowerCase();
   const SORTS={az:(a,b)=>a.t.localeCompare(b.t),za:(a,b)=>b.t.localeCompare(a.t),new:(a,b)=>(b.a||0)-(a.a||0),old:(a,b)=>(a.a||0)-(b.a||0)};
   const matchCat=i=>[...catSel].every(c=>c==="Películas"?isMovie(i):(i.cats?i.cats.includes(c):i.cat===c));
-  const list=items.filter(i=>i.st===st&&matchCat(i)&&i.t.toLowerCase().includes(q)).sort(SORTS[sortMode]||SORTS.az);
-  const emptyMsg=(()=>{if(!items.some(i=>i.st===st))return`Nada por aquí todavía.<br>Pulsa + para añadir.`;const qq=$("q").value.trim();if(catSel.size)return`Ningún anime coincide con las categorías ${[...catSel].join(" + ")}${q?` y la búsqueda «${qq}»`:""}.<br>Pulsa "Todas" para ver todo.`;if(q)return`Sin resultados para «${qq}».`;return`Nada por aquí todavía.<br>Pulsa + para añadir.`})();
+  const list=items.filter(i=>{
+    if(i.st===st)return true;
+    if(st==="Viendo"&&i.seasonProgress){
+      return Object.values(i.seasonProgress).some(s=>s==="watching");
+    }
+    return false;
+  }).filter(i=>matchCat(i)&&i.t.toLowerCase().includes(q)).sort(SORTS[sortMode]||SORTS.az);
+  const emptyMsg=(()=>{if(!items.some(i=>inView(i,st)))return`Nada por aquí todavía.<br>Pulsa + para añadir.`;const qq=$("q").value.trim();if(catSel.size)return`Ningún anime coincide con las categorías ${[...catSel].join(" + ")}${q?` y la búsqueda «${qq}»`:""}.<br>Pulsa "Todas" para ver todo.`;if(q)return`Sin resultados para «${qq}».`;return`Nada por aquí todavía.<br>Pulsa + para añadir.`})();
   const grid=$("grid");
   if(animate){
     grid.style.opacity="0";
     grid.style.transform="translateY(10px)";
     setTimeout(()=>{
-      grid.innerHTML=list.length?list.map(i=>`<div class="it" data-id="${i.id}"><div class="cv" style="${bg(i.t,null)};position:relative">${cvHtml(i)}${cardBadges(i)}</div><div class="meta"><div class="t">${esc(i.t)}</div><div class="c">${(i.cats?i.cats.join(", "):i.cat)}</div></div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">${emptyMsg}</div>`;
+      grid.innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty" style="grid-column:1/-1">${emptyMsg}</div>`;
       const reveal=()=>{grid.style.opacity="1";grid.style.transform="translateY(0)"};
       if(viewChanged)restoreViewScroll(vk,reveal);else reveal();
     },150);
   }else{
-    grid.innerHTML=list.length?list.map(i=>`<div class="it" data-id="${i.id}"><div class="cv" style="${bg(i.t,null)};position:relative">${cvHtml(i)}${cardBadges(i)}</div><div class="meta"><div class="t">${esc(i.t)}</div><div class="c">${(i.cats?i.cats.join(", "):i.cat)}</div></div></div>`).join(""):`<div class="empty" style="grid-column:1/-1">${emptyMsg}</div>`;
+    grid.innerHTML=list.length?list.map(cardHTML).join(""):`<div class="empty" style="grid-column:1/-1">${emptyMsg}</div>`;
     if(viewChanged)restoreViewScroll(vk);
   }
 }
@@ -444,6 +513,280 @@ function markSeasonSel(){
   }
   if(!marked)els[0].classList.add("sel");
 }
+function seasonalToSeason(item){
+  return{
+    name:item.t,
+    episodes:item.ep&&item.ep!=="?"?String(item.ep):"",
+    mal_id:item.mal,
+    relation:"",
+    type:item.type||"TV",
+    main:item.type==="TV"||item.type==="ONA",
+    air:!!item.airing,
+    cv:item.shikiCover||item.cv||"",
+    year:null
+  };
+}
+function hasWatchingProgress(i){
+  return!!(i&&i.seasonProgress&&Object.values(i.seasonProgress).some(s=>s==="watching"));
+}
+function paintSeasonsInfo(i){
+  const el=$("seasonsInfo");
+  const isSingleMovie=i&&(i.episodes==="1"||i.episodes===1);
+  const viewingOnly=!!(i&&st==="Viendo"&&i.st!=="Viendo"&&hasWatchingProgress(i));
+  if(i&&i.seasons&&i.seasons.length>0&&!isSingleMovie){
+    const disp=viewingOnly?i.seasons.filter(s=>i.seasonProgress[String(s.mal_id)]==="watching"):i.seasons;
+    if(disp.length){
+      el.style.display="block";
+      el.innerHTML=seasonsInfoHTML(disp);
+      markSeasonSel();
+      return;
+    }
+  }
+  el.style.display="none";
+  el.innerHTML="";
+}
+function toggleSeasonalMode(){
+  seasonalMode=!seasonalMode;
+  try{localStorage.setItem("anime-seasonal",String(seasonalMode))}catch(e){}
+  if(seasonalMode){
+    sortMode="az";
+    $("fab").style.display="none";
+    $("tabs").style.display="none";
+    $("chips").style.display="none";
+    $("seasonalTabs").style.display="flex";
+    $("grid").style.display="none";
+    $("seasonalGrid").style.display="flex";
+    $("q").placeholder="Buscar en emisión…";
+    const sortSel=$("sortSel");
+    if(sortSel){
+      sortSel.dataset.origHtml=sortSel.innerHTML;
+      sortSel.innerHTML=`<option value="az">⇅ Nombre A-Z</option><option value="za">⇅ Nombre Z-A</option>`;
+      sortSel.onchange=e=>{sortMode=e.target.value;renderSeasonal()};
+    }
+    renderSeasonalTabs();
+    if(!seasonalItems.length||seasonalType!=="now")loadSeasonal();
+    else renderSeasonal();
+  }else{
+    $("fab").style.display="flex";
+    $("tabs").style.display="flex";
+    $("chips").style.display="flex";
+    $("seasonalTabs").style.display="none";
+    $("grid").style.display="grid";
+    $("seasonalGrid").style.display="none";
+    $("q").placeholder="Buscar anime…";
+    const sortSel=$("sortSel");
+    if(sortSel&&sortSel.dataset.origHtml){
+      sortSel.innerHTML=sortSel.dataset.origHtml;
+      sortSel.onchange=e=>{sortMode=e.target.value;render()};
+      delete sortSel.dataset.origHtml;
+    }
+    st=STS.includes(localStorage.getItem("anime-st"))?localStorage.getItem("anime-st"):"Visto";
+    render();
+  }
+}
+async function loadSeasonal(){
+  const key=seasonalType==="now"?"now":seasonalType==="previous"?"previous":`${seasonalYear}-${seasonalSeason}`;
+  if(seasonalCache[key]){
+    seasonalItems=seasonalCache[key];
+    renderSeasonal();
+    return;
+  }
+  $("seasonalGrid").innerHTML=`<div class="empty" style="grid-column:1/-1">Cargando temporada…</div>`;
+  let url="https://api.tenrai.org/v1/seasons/now";
+  if(seasonalType==="previous")url="https://api.tenrai.org/v1/seasons/previous";
+  else if(seasonalType==="historical"&&seasonalYear&&seasonalSeason)url=`https://api.tenrai.org/v1/seasons/${seasonalYear}/${seasonalSeason}`;
+  try{
+    const r=await fetch(url);
+    if(!r.ok)throw new Error();
+    const j=await r.json();
+    const data=(j.data||[]).map(a=>({
+      id:a.mal_id,
+      mal:a.mal_id,
+      t:a.title,
+      tEn:a.title_english||"",
+      tJp:a.title_japanese||"",
+      ep:a.episodes||"?",
+      type:a.type,
+      score:a.score||"-",
+      genres:(a.genres||[]).map(g=>g.name).slice(0,3),
+      airing:a.airing||false,
+      cv:a.images&&a.images.jpg?a.images.jpg.large_image_url:null,
+      shikiCover:null
+    }));
+    console.log("📦 Datos cargados sin ordenar, primeros 3:", data.slice(0,3).map(i=>({t:i.t,tEn:i.tEn})));
+    data.sort((a,b)=>{
+      const ta=a.t.toLowerCase();
+      const tb=b.t.toLowerCase();
+      return ta>tb?1:ta<tb?-1:0;
+    });
+    console.log("📦 Datos ordenados A-Z, primeros 5:", data.slice(0,5).map(i=>({t:i.t,tEn:i.tEn})));
+    seasonalCache[key]=data;
+    localStorage.setItem("seasonal-cache",JSON.stringify(seasonalCache));
+    seasonalItems=data;
+    for(const item of seasonalItems){
+      const shiki=await findCoverShikimori(item.t,item.mal);
+      if(shiki)item.shikiCover=shiki.cv;
+    }
+    sortMode="az";
+    renderSeasonal();
+  }catch(e){
+    if(seasonalCache[key]){
+      seasonalItems=seasonalCache[key];
+      renderSeasonal();
+      appAlert("Sin conexión. Mostrando datos guardados de caché.");
+    }else{
+      $("seasonalGrid").innerHTML=`<div class="empty" style="grid-column:1/-1">Error al cargar temporada. Verifica tu conexión e intenta de nuevo.</div>`;
+    }
+  }
+}
+function renderSeasonalTabs(){
+  const tabs=[{id:"now",label:"Ahora"},{id:"previous",label:"Anterior"},{id:"historical",label:"Histórico"}];
+  let html=`<div class="seasonal-tabs-row">${tabs.map(t=>`<div class="seasonal-tab ${seasonalType===t.id?"on":""}" data-type="${t.id}">${t.label}</div>`).join("")}</div>`;
+  if(seasonalType==="historical"){
+    const years=[];
+    const currentYear=new Date().getFullYear();
+    for(let y=currentYear;y>=2000;y--)years.push(y);
+    const seasons=["Winter","Spring","Summer","Fall"];
+    html+=`<div class="seasonal-tabs-row" style="justify-content:center">`;
+    html+=`<div class="seasonal-select-wrapper"><select id="seasonalYear" class="seasonal-select">${years.map(y=>`<option value="${y}" ${seasonalYear===y?"selected":""}>${y}</option>`).join("")}</select></div>`;
+    html+=`<div class="seasonal-select-wrapper"><select id="seasonalSeason" class="seasonal-select">${seasons.map(s=>`<option value="${s}" ${seasonalSeason===s?"selected":""}>${s}</option>`).join("")}</select></div>`;
+    html+=`</div>`;
+  }
+  $("seasonalTabs").innerHTML=html;
+  $("seasonalTabs").onclick=e=>{
+    if(e.target.classList.contains("seasonal-tab")){
+      seasonalType=e.target.dataset.type;
+      if(seasonalType==="historical"){
+        if(!seasonalYear)seasonalYear=new Date().getFullYear();
+        if(!seasonalSeason)seasonalSeason="Winter";
+      }
+      renderSeasonalTabs();
+      loadSeasonal();
+    }
+  };
+  if(seasonalType==="historical"){
+    $("seasonalYear").onchange=()=>{seasonalYear=parseInt($("seasonalYear").value);loadSeasonal()};
+    $("seasonalSeason").onchange=()=>{seasonalSeason=$("seasonalSeason").value;loadSeasonal()};
+  }
+}
+function openSeasonalInfo(item){
+  seasonalFromInfo=true;
+  seasonalInfoMal=item.mal;
+  openForm(null);
+  setTimeout(()=>{
+    $("fName").value=item.t;
+    $("fSt").value="Viendo";
+    $("fStTabs").querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.st==="Viendo"));
+    $("fDesc").value=`${item.tEn?"(English: "+item.tEn+")\n":""}${item.tJp?"(Japanese: "+item.tJp+")\n":""}Géneros: ${item.genres.join(", ")}\nEpisodios: ${item.ep}\nScore MAL: ${item.score}`;
+    $("fMsg").textContent="Buscando datos...";
+    seasonalMode=true;
+    seasonalCurrentMal=item.mal;
+    $("bUp").disabled=true;
+    $("bUp").style.opacity="0.5";
+    setTimeout(()=>$("bFind").click(),50);
+  },200);
+}
+function renderSeasonal(){
+  const q=$("q").value.trim().toLowerCase();
+  const filtered=seasonalItems.filter(i=>i.t.toLowerCase().includes(q)||i.tEn.toLowerCase().includes(q)||i.tJp.toLowerCase().includes(q));
+  const effectiveSortMode=sortMode==="za"?"za":"az";
+  console.log("🔍 renderSeasonal - sortMode:", sortMode, "effective:", effectiveSortMode, "items:", filtered.length);
+  filtered.sort((a,b)=>{
+    const ta=a.t.toLowerCase();
+    const tb=b.t.toLowerCase();
+    if(effectiveSortMode==="za")return tb>ta?1:tb<ta?-1:0;
+    return ta>tb?1:ta<tb?-1:0;
+  });
+  console.log("📊 Primeros 5 ordenados:", filtered.slice(0,5).map(i=>({t:i.t,tEn:i.tEn})));
+  if(!filtered.length){
+    $("seasonalGrid").innerHTML=`<div class="empty" style="grid-column:1/-1">Ningún anime en esta temporada coincide con tu búsqueda.</div>`;
+    return;
+  }
+  $("seasonalGrid").innerHTML=filtered.map(i=>{
+    const cv=i.shikiCover||i.cv||`https://cdn.myanimelist.net/images/anime/${i.type==="Movie"?"9":"6"}/${i.mal}.jpg`;
+    const genres=i.genres.map(g=>GMAP[g]||g).slice(0,2).join(", ");
+    return`<div class="seasonal-it" data-mal="${i.mal}" data-title="${esc(i.t)}">
+      <div class="seasonal-cv" style="${bg(i.t,cv)}"><img src="${cv}" alt="" loading="lazy"></div>
+      <div class="seasonal-meta">
+        <div class="seasonal-title">${esc(i.t)}</div>
+        <div class="seasonal-info">
+          <span class="seasonal-tag">${i.type||"TV"}</span>
+          <span class="seasonal-ep">${i.ep} ep</span>
+          ${i.airing?'<span class="seasonal-tag" style="background:rgba(34,197,94,.15);color:#22c55e">En emisión</span>':''}
+          ${i.score!=="-"?`<span class="seasonal-tag" style="background:rgba(251,191,36,.15);color:#fbbf24">★${i.score}</span>`:''}
+        </div>
+        <div class="seasonal-genres">${genres||"—"}</div>
+        <div class="seasonal-actions">
+          <button class="seasonal-btn add" data-add="${i.mal}">Añadir a Viendo</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
+  $("seasonalGrid").onclick=e=>{
+    const addBtn=e.target.closest("[data-add]");
+    if(addBtn){
+      const mal=parseInt(addBtn.dataset.add);
+      const item=seasonalItems.find(i=>i.mal===mal);
+      if(item){
+        const exists=items.some(x=>x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(item.mal)));
+        if(exists){
+          const existingItem=items.find(x=>x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(item.mal)));
+          if(existingItem){
+            if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+            existingItem.seasonProgress[item.mal]="watching";
+            if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+            if(!existingItem.seasons.some(s=>String(s.mal_id)===String(item.mal))){
+              existingItem.seasons.push(seasonalToSeason(item));
+            }
+            save();
+            appAlert("Temporada añadida a Viendo en el anime existente.");
+            return;
+          }
+        }
+        const existsByTitle=items.some(x=>norm(x.t)===norm(item.t));
+        if(existsByTitle){
+          const existingItem=items.find(x=>norm(x.t)===norm(item.t));
+          if(existingItem){
+            if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+            existingItem.seasonProgress[item.mal]="watching";
+            if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+            if(!existingItem.seasons.some(s=>String(s.mal_id)===String(item.mal))){
+              existingItem.seasons.push(seasonalToSeason(item));
+            }
+            save();
+            appAlert("Temporada añadida a Viendo en el anime existente (por título).");
+            return;
+          }
+        }
+        const newId=Date.now()+Math.random().toString(36).slice(2,6);
+        const newItem={
+          id:newId,
+          a:Date.now(),
+          t:item.t,
+          cats:item.genres.map(g=>GMAP[g]||g).filter(c=>CATS.includes(c)),
+          st:"Visto",
+          cv:item.shikiCover||null,
+          cvManual:false,
+          mal:item.mal,
+          seasonProgress:{[item.mal]:"watching"},
+          seasons:[seasonalToSeason(item)],
+          air:item.airing||false,
+          episodes:item.ep
+        };
+        items.push(newItem);
+        save();
+        appAlert("Añadido a Viendo.");
+      }
+      return;
+    }
+    const card=e.target.closest(".seasonal-it");
+    if(card){
+      const mal=parseInt(card.dataset.mal);
+      const item=seasonalItems.find(i=>i.mal===mal);
+      if(item)openSeasonalInfo(item);
+    }
+  };
+}
 const ovStack=[];let _skipPop=0,_navPending=0;const _openQueue=[];
 const hideOv=id=>{const el=$(id);el.classList.remove("show");setTimeout(()=>{if(!el.classList.contains("show"))el.style.display="none"},300)};
 const open=id=>{
@@ -517,8 +860,9 @@ $("themeSel").onchange=e=>{
   document.documentElement.setAttribute("data-theme",v);
   localStorage.setItem("anime-theme",v);
 };
-$("q").oninput=render;
-const hideSearch=()=>{const ov=$("searchOverlay");ov.classList.remove("show");if($("q").value){$("q").value="";render()}};
+$("seasonalToggle").onclick=toggleSeasonalMode;
+$("q").oninput=()=>{if(seasonalMode)renderSeasonal();else render()};
+const hideSearch=()=>{const ov=$("searchOverlay");ov.classList.remove("show");if($("q").value){$("q").value="";if(seasonalMode)renderSeasonal();else render()}};
 const closeSearch=()=>{hideSearch();close("searchOverlay")};
 $("searchToggle").onclick=()=>{
   const ov=$("searchOverlay");
@@ -555,10 +899,88 @@ toolsOv.addEventListener("touchcancel",()=>{if(!dragging)return;dragging=false;t
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&$("searchOverlay").classList.contains("show"))closeSearch();
 });
-function prev(){const t=$("fName").value||"?";$("prev").style.cssText=bg(t,curCover());$("prev").textContent=cover?"":t[0].toUpperCase()}
+function prev(){const t=$("fName").value||"?";$("prev").style.cssText=bg(t,dispCover());$("prev").textContent=dispCover()?"":t[0].toUpperCase()}
 $("fName").oninput=prev;
-$("prev").onclick=()=>{if(cover){$("lbImg").src=curCover();open("ovCover")}};
+$("prev").onclick=()=>{const c=dispCover();if(c){$("lbImg").src=c;open("ovCover")}};
 $("ovCover").onclick=()=>close("ovCover");
+let longPressTimer=null,longPressFired=false,longPressTarget=null;
+$("seasonsInfo").addEventListener("touchstart",e=>{
+  const li=e.target.closest(".seas-item");
+  if(!li||!li.dataset.mal)return;
+  longPressFired=false;
+  longPressTarget=li;
+  longPressTimer=setTimeout(()=>{
+    longPressFired=true;
+    showSeasonMenu(li);
+  },500);
+},{passive:true});
+$("seasonsInfo").addEventListener("touchend",e=>{
+  if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null}
+  if(longPressFired){
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  longPressTarget=null;
+},{passive:false});
+$("seasonsInfo").addEventListener("touchmove",e=>{
+  if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null}
+  longPressTarget=null;
+},{passive:true});
+$("seasonsInfo").addEventListener("contextmenu",e=>{
+  const li=e.target.closest(".seas-item");
+  if(li&&li.dataset.mal){
+    e.preventDefault();
+    showSeasonMenu(li);
+  }
+});
+$("seasonsInfo").addEventListener("mousedown",e=>{
+  const li=e.target.closest(".seas-item");
+  if(!li||!li.dataset.mal)return;
+  if(e.button!==0)return;
+  longPressFired=false;
+  longPressTarget=li;
+  longPressTimer=setTimeout(()=>{
+    longPressFired=true;
+    showSeasonMenu(li);
+  },500);
+});
+$("seasonsInfo").addEventListener("mouseup",e=>{
+  if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null}
+  if(longPressFired){
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  longPressTarget=null;
+});
+$("seasonsInfo").addEventListener("mousemove",e=>{
+  if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null}
+  longPressTarget=null;
+});
+function showSeasonMenu(li){
+  if(formViewWs)return;
+  const malId=li.dataset.mal;
+  const currentStatus=seasonProgress[malId]||"completed";
+  const newStatus=currentStatus==="watching"?"completed":"watching";
+  const label=newStatus==="watching"?"Pasar a Viendo":"Pasar a Visto";
+  const confirmed=confirm(`${label} esta temporada?`);
+  if(confirmed){
+    seasonProgress[malId]=newStatus;
+    if(newStatus==="completed"){
+      const watchingCount=Object.values(seasonProgress).filter(s=>s==="watching").length;
+      if(watchingCount===0){
+        const i=items.find(x=>x.id===editId);
+        if(i&&i.st==="Viendo"){
+          i.st="Visto";
+          appAlert("Todas las temporadas completadas. Anime movido a Visto.");
+        }
+      }
+    }
+    save();
+    render(false);
+    const cur=items.find(x=>x.id===editId);
+    if(cur)paintSeasonsInfo(cur);
+  }
+}
 $("seasonsInfo").addEventListener("click",async e=>{
   const moreBtn=e.target.closest(".seas-more");
   if(moreBtn){
@@ -571,6 +993,8 @@ $("seasonsInfo").addEventListener("click",async e=>{
   }
   const li=e.target.closest(".seas-item");
   if(!li||!li.dataset.mal||li.classList.contains("loading"))return;
+  if(longPressFired)return;
+  const noPick=autoCoverLoad||!!formViewWs;autoCoverLoad=false;
   if(!navigator.onLine){
     $("fMsg").textContent="⚠️ Sin conexión a internet.";
     setTimeout(()=>{if($("fMsg").textContent.startsWith("⚠️"))$("fMsg").textContent=""},3000);
@@ -592,11 +1016,18 @@ $("seasonsInfo").addEventListener("click",async e=>{
     const cats=mapGenresToCategories((info.genres||[]).map(g=>g.name));
     selSeasonId=malId;
     const yInfo=info.aired&&info.aired.prop&&info.aired.prop.from?info.aired.prop.from.year:null;
-    const soFound=(seasonsFound||[]).find(x=>String(x.mal_id)===String(malId));if(soFound&&yInfo)soFound.year=yInfo;
-    syncYearUI();
-    if(img&&(!(cover&&coverManual)||await appConfirm("Ya tienes una portada personal. ¿Reemplazarla con la de esta temporada?"))){
-      cover=img;coverManual=false;prev();
+    const soFound=(seasonsFound||[]).find(x=>String(x.mal_id)===String(malId));
+    if(img){coverDisp=(noPick&&soFound&&soFound.cv)||img;if(!noPick)coverPick=img;cacheCover(img);prev()}
+    if(soFound){
+      soFound.dataLoaded=true;
+      if(yInfo)soFound.year=yInfo;
+      if(img){
+        if(noPick){if(!soFound.cv)soFound.cv=img}
+        else if(!soFound.cvCustom)soFound.cv=img;
+      }
+      if(tr)soFound.desc=tr;
     }
+    syncYearUI();
     if(tr)$("fDesc").value=tr;
     if(cats.length)categoriesFound=cats;
     console.log("📺 Info actualizada desde:", li.dataset.name||info.title);
@@ -674,30 +1105,50 @@ function syncYearUI(){
 }
 function openForm(id){
   editId=id;const i=items.find(x=>x.id===id);
+  seasonProgress=i&&i.seasonProgress?i.seasonProgress:{};
   $("fTitle").textContent=i?"Detalles del Anime":"Nuevo anime";
   $("fName").value=i?i.t:"";$("fSt").value=i?i.st:st;
   $("fStTabs").querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.st===$("fSt").value));
   $("fDesc").value=i?i.desc||"":"";
-  cover=i?i.cv:null;coverManual=i?i.cvManual||false:false;$("bDel").style.display=i?"":"none";$("fMsg").textContent="";
+  cover=i?i.cv:null;coverManual=i?i.cvManual||false:false;coverDisp=null;coverPick=null;
+  let viewWs=null;
+  if(i&&st==="Viendo"&&i.st!=="Viendo"&&hasWatchingProgress(i)&&i.seasons){
+    viewWs=i.seasons.find(s=>i.seasonProgress[String(s.mal_id)]==="watching")||null;
+    if(viewWs&&viewWs.cv)coverDisp=viewWs.cv;
+  }
+  formViewWs=viewWs;
+  if(viewWs){
+    $("fSt").value="Viendo";
+    $("fStTabs").querySelectorAll(".tab").forEach(t=>t.classList.toggle("on",t.dataset.st==="Viendo"));
+  }
+  $("bDel").style.display=(i&&!viewWs)?"":"none";$("fMsg").textContent="";
   yearFound=null;malFound=null;episodesFound=null;categoriesFound=null;seasonsFound=null;airingFound=false;lastAirFound=false;seasonsPartialFound=false;
   if(i&&i.episodes)episodesFound=i.episodes;
   if(i&&i.cats)categoriesFound=i.cats;
   if(i&&i.seasons){seasonsFound=i.seasons;seasonsPartialFound=!!i.seasonsPartial}
   if(i&&i.air)airingFound=true;if(i&&i.year)yearFound=i.year;if(i&&i.mal)malFound=i.mal;
   selSeasonId=i?(i.sel||null):null;
-  const seasonsInfo=$("seasonsInfo");
-  const isSingleMovie=i&&(i.episodes==="1"||i.episodes===1);
-  if(i&&i.seasons&&i.seasons.length>0&&!isSingleMovie){
-    seasonsInfo.style.display="block";
-    seasonsInfo.innerHTML=seasonsInfoHTML(i.seasons);
+  if(seasonalFromInfo){
+    $("bUp").disabled=true;
+    $("bUp").style.opacity="0.5";
+    $("lbCovers").style.display="none";
   }else{
-    seasonsInfo.style.display="none";
-    seasonsInfo.innerHTML="";
+    $("bUp").disabled=false;
+    $("bUp").style.opacity="1";
+    $("lbCovers").style.display="";
   }
-  markSeasonSel();
+  if(viewWs){
+    if(viewWs.mal_id)selSeasonId=viewWs.mal_id;
+    if(viewWs.desc)$("fDesc").value=viewWs.desc;
+  }
+  paintSeasonsInfo(i);
   syncEpUI();
   syncYearUI();
   prev();open("ovForm");
+  if(viewWs&&viewWs.mal_id&&!viewWs.dataLoaded){
+    const li=document.querySelector(`#seasonsInfo .seas-item[data-mal="${viewWs.mal_id}"]`);
+    if(li){autoCoverLoad=true;longPressFired=false;li.click()}
+  }
 }
 $("fab").onclick=()=>openForm(null);
 let swX=0,swY=0,lastSwipe=0,swipeArmed=false,swiping=false;
@@ -742,7 +1193,7 @@ document.addEventListener("touchend",e=>{
   }
 },{passive:true});
 $("grid").onclick=e=>{if(Date.now()-lastSwipe<500)return;const c=e.target.closest(".it");if(c)openForm(c.dataset.id)};
-$("bCancel").onclick=()=>close("ovForm");
+$("bCancel").onclick=()=>{seasonalFromInfo=false;seasonalMode=false;seasonalCurrentMal=null;seasonalInfoMal=null;$("bUp").disabled=false;$("bUp").style.opacity="1";$("lbCovers").style.display="";close("ovForm")};
 $("bDel").onclick=async()=>{if(await appConfirm("¿Borrar este anime?")){items=items.filter(i=>i.id!==editId);save();close("ovForm");render()}};
 
 const ABBREVIATIONS={
@@ -1065,6 +1516,35 @@ async function findEpisodes(title){
 
 async function findSeasons(title){
   lastSeasonsPartial=false;lastMalId=null;
+  if(seasonalMode&&seasonalCurrentMal){
+    console.log("🔍 Modo seasonal: cargando solo temporada actual (MAL ID:", seasonalCurrentMal, ")");
+    try{
+      const r=await fetchWithRetry("https://api.tenrai.org/v1/anime/"+seasonalCurrentMal);
+      if(r&&r.ok){
+        const j=await r.json();
+        const info=j.data;
+        if(info){
+          const seasons=[{
+            name:info.title_english||info.title,
+            episodes:info.episodes?info.episodes.toString():"?",
+            mal_id:seasonalCurrentMal,
+            relation:"Temporada actual",
+            type:info.type,
+            main:info.type==="TV"||info.type==="ONA"
+          }];
+          console.log("✅ Temporada actual cargada:", info.title_english||info.title);
+          seasonalMode=false;
+          seasonalCurrentMal=null;
+          return seasons;
+        }
+      }
+    }catch(e){
+      console.error("❌ Error cargando temporada seasonal:", e.message);
+    }
+    seasonalMode=false;
+    seasonalCurrentMal=null;
+    return null;
+  }
   try{
     const normalized=normalizeTitle(title);
     const expanded=ABBREVIATIONS[normalized]||title;
@@ -1087,9 +1567,9 @@ async function findSeasons(title){
       console.log("⚠️ No se encontró coincidencia para:", title, "(mejor score:", bestScore, ")");
       return null;
     }
-    
+
     console.log("✅ Anime encontrado:", best.title, "(MAL ID:", best.mal_id, ", score:", bestScore, ")");
-    
+
     const malId=best.mal_id; lastMalId=malId||null;
     if(!malId){
       console.log("⚠️ No MAL ID encontrado para:", title);
@@ -1099,9 +1579,9 @@ async function findSeasons(title){
     const FRANCHISE_STOP=new Set(("a an the no ga wa wo ni he of in on at to for and or is it la le el los las de du des da di del della der die das und en em na ne yo un une au aux les y et ou mais donc ni car que qui quoi dont ce cet cette ces mon ton son ma ta sa mes tes ses notre votre leur nos vos leurs").split(" "));
     const firstTok=s=>{const w=normalizeTitle(s).split(" ").filter(x=>x&&!FRANCHISE_STOP.has(x));return w[0]||""};
     const origFirsts=new Set(origTitles.map(firstTok).filter(Boolean));
-    
+
     console.log("🔍 Buscando temporadas para:", title, "(MAL ID:", malId, ")");
-    
+
     const seasons=[];
     const altPool=[];
     const seenMalIds=new Set();
@@ -1436,9 +1916,14 @@ async function findCover(title,malHint,noSeasons){
 function shrink(src){return new Promise(res=>{const im=new Image();im.onload=()=>{const w=800,h=Math.round(w*im.height/im.width);const c=document.createElement("canvas");c.width=w;c.height=h;c.getContext("2d").drawImage(im,0,0,w,h);res(c.toDataURL("image/jpeg",.92))};im.onerror=()=>res(null);im.src=src})}
 $("bFind").onclick=async()=>{
   const t=$("fName").value.trim();if(!t)return $("fMsg").textContent="Escribe primero el nombre.";
+  if(formViewWs)return $("fMsg").textContent="La búsqueda de datos no está disponible en la vista Viendo.";
   if(!navigator.onLine){$("fMsg").textContent="⚠️ Sin conexión a internet.";0&&console.log("⚠️ Sin conexión, búsqueda omitida");return}
   if(cover&&coverManual){if(!await appConfirm("Ya tienes una portada personal. ¿Quieres reemplazarla con la búsqueda automática?"))return}
   0&&console.log("🔍 Búsqueda manual iniciada:", t);
+  if(seasonalFromInfo&&seasonalInfoMal){
+    seasonalMode=true;seasonalCurrentMal=seasonalInfoMal;
+    0&&console.log("📺 Re-armando modo seasonal para búsqueda manual (MAL ID:", seasonalInfoMal, ")");
+  }
   const bf=$("bFind"),bfTxt=bf.textContent;
   bf.classList.add("loading");bf.textContent="⏳ Buscando…";
   yearFound=null;malFound=null;episodesFound=null;categoriesFound=null;seasonsFound=null;airingFound=false;
@@ -1446,7 +1931,7 @@ $("bFind").onclick=async()=>{
   const r=await findCover(t,editId!=null?(items.find(x=>x.id===editId)||{}).mal:null);
   if(r&&r.cv){
     foundAny=true;
-    cover=r.cv;coverManual=false;if(r.cats)categoriesFound=r.cats;if(r.episodes)episodesFound=r.episodes;if(r.seasons){seasonsFound=r.seasons;seasonsPartialFound=lastSeasonsPartial};if(r.year)yearFound=r.year;if(r.mal)malFound=r.mal;prev();
+    cover=r.cv;coverManual=false;coverDisp=null;coverPick=null;if(r.cats)categoriesFound=r.cats;if(r.episodes)episodesFound=r.episodes;if(r.seasons){seasonsFound=r.seasons;seasonsPartialFound=lastSeasonsPartial};if(r.year)yearFound=r.year;if(r.mal)malFound=r.mal;prev();
     console.log("✅ Portada manual actualizada:", t, "->", r.name, "| Categorías:", r.cats?r.cats.join(", "):"N/A", "| Episodios:", r.episodes||"N/A", "| Temporadas:", r.seasons?r.seasons.length:"N/A");
     const seasonsInfo=$("seasonsInfo");
     if(r.seasons&&r.seasons.length>0&&episodesFound!=="1"&&episodesFound!==1){
@@ -1515,9 +2000,16 @@ $("file").onchange=e=>{
   console.log("📤 Cargando imagen manual:", f.name, "(", Math.round(f.size/1024), "KB)");
   const r=new FileReader();
   r.onload=async()=>{
-    cover=await shrink(r.result);
-    coverManual=true;
-    prev();
+    const img=await shrink(r.result);
+    if(formViewWs){
+      coverDisp=img;
+      const s=(seasonsFound||[]).find(x=>String(x.mal_id)===String(selSeasonId))||formViewWs;
+      if(s){s.cv=img;s.cvCustom=true}
+      prev();
+    }else{
+      cover=img;coverManual=true;coverDisp=null;coverPick=null;
+      prev();
+    }
     console.log("✅ Imagen manual cargada y comprimida:", $("fName").value);
   };
   r.readAsDataURL(f);
@@ -1573,13 +2065,21 @@ function openCoverPicker(){
   pickerPics=[];paintCoverGrid();
   loadPickerPictures();
 }
-$("lbCovers").onclick=e=>{e.stopPropagation();close("ovCover");openCoverPicker()};
+$("lbCovers").onclick=e=>{e.stopPropagation();if(seasonalFromInfo){appAlert("No se pueden cambiar portadas desde Emisión");return}close("ovCover");openCoverPicker()};
 $("covGrid").onclick=e=>{
   const t=e.target.closest(".covpick");if(!t)return;
   const k=t.dataset.k;
-  const showBig=()=>{const c=curCover();if(c){$("lbImg").src=c;open("ovCover")}};
+  const showBig=()=>{const c=dispCover();if(c){$("lbImg").src=c;open("ovCover")}};
   const m=k.match(/^p:(\d+)$/);
-  if(m){const img=pickerPics[+m[1]];if(img){cover=img;coverManual=false;prev();close("ovCovers");showBig()}}
+  if(m){const img=pickerPics[+m[1]];if(img){
+    if(formViewWs){
+      coverDisp=img;cacheCover(img);prev();
+      const s=(seasonsFound||[]).find(x=>String(x.mal_id)===String(selSeasonId))||formViewWs;
+      if(s){s.cv=img;s.cvCustom=true}
+    }else{
+      cover=img;coverManual=false;coverDisp=null;coverPick=null;prev();
+    }
+    close("ovCovers");showBig()}}
 };
 
 function isValidAnimeName(name){
@@ -1734,7 +2234,19 @@ $("bSave").onclick=async()=>{
   }
   if(!editId&&!yearFound&&!lastYearFound){0&&console.log("Buscando año automaticamente para nuevo anime:",t);await findEpisodes(t)}
   if(!editId)airingFound=lastAirFound;
-  const o={t,cats,st:$("fSt").value,cv:cover,cvManual:coverManual,desc,episodes,seasons,seasonsPartial:!!seasonsPartialFound,sel:selSeasonId,air:airingFound||false,year:editId?yearFound:(lastYearFound||yearFound||null),mal:editId?malFound:(lastMalId||malFound||null)};
+  let isoSel,isoSt;
+  if(formViewWs&&editId){
+    const orig=items.find(x=>x.id===editId);
+    if(orig){
+      desc=orig.desc||"";cats=orig.cats||[];isoSel=orig.sel||null;isoSt=orig.st;
+      if($("fSt").value==="Visto"){
+        const sp=orig.seasonProgress=orig.seasonProgress||{};
+        const cand=[selSeasonId,formViewWs&&formViewWs.mal_id].find(m=>m!=null&&sp[String(m)]==="watching");
+        if(cand!=null)sp[String(cand)]="completed";
+      }
+    }
+  }
+  const o={t,cats,st:isoSt!==undefined?isoSt:$("fSt").value,cv:coverPick||cover,cvManual:coverPick?true:coverManual,desc,episodes,seasons,seasonsPartial:!!seasonsPartialFound,sel:isoSel!==undefined?isoSel:selSeasonId,air:airingFound||false,year:editId?yearFound:(lastYearFound||yearFound||null),mal:editId?malFound:(lastMalId||malFound||null),seasonProgress:seasonProgress};
   if(editId){
     0&&console.log("💾 Guardando cambios de anime:", t);
     0&&console.log("   - Categorías:", cats.join(", "));
@@ -1753,13 +2265,59 @@ $("bSave").onclick=async()=>{
     0&&console.log("   - Descripción:", o.desc?"Sí ("+o.desc.length+" caracteres)":"No");
     0&&console.log("   - Episodios:", o.episodes||"N/A");
     0&&console.log("   - Temporadas:", o.seasons?o.seasons.length:"N/A");
+    if(seasonalFromInfo&&o.st==="Visto"&&seasonalInfoMal){
+      const exists=items.some(x=>x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(seasonalInfoMal)));
+      if(exists){
+        const existingItem=items.find(x=>x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(seasonalInfoMal)));
+        if(existingItem){
+          if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+          existingItem.seasonProgress[seasonalInfoMal]="completed";
+          if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+          if(o.seasons){
+            o.seasons.forEach(s=>{
+              if(!existingItem.seasons.some(x=>String(x.mal_id)===String(s.mal_id)))existingItem.seasons.push(s);
+            });
+          }
+          if(!existingItem.cv&&o.cv)existingItem.cv=o.cv;
+          if(!existingItem.desc&&o.desc)existingItem.desc=o.desc;
+          if(!existingItem.cats&&o.cats.length)existingItem.cats=o.cats;
+          if(!existingItem.episodes&&o.episodes)existingItem.episodes=o.episodes;
+          if(!existingItem.year&&o.year)existingItem.year=o.year;
+          if(!existingItem.mal&&o.mal)existingItem.mal=o.mal;
+          save();
+          appAlert("Temporada añadida al anime existente en Visto.");
+          seasonalFromInfo=false;seasonalMode=false;seasonalCurrentMal=null;seasonalInfoMal=null;$("bUp").disabled=false;$("bUp").style.opacity="1";$("lbCovers").style.display="";close("ovForm");render(false);return;
+        }
+      }
+      const existsByTitle=items.some(x=>norm(x.t)===norm(t));
+      if(existsByTitle){
+        const existingItem=items.find(x=>norm(x.t)===norm(t));
+        if(existingItem){
+          if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+          existingItem.seasonProgress[seasonalInfoMal]="completed";
+          if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+          if(o.seasons){
+            o.seasons.forEach(s=>{
+              if(!existingItem.seasons.some(x=>String(x.mal_id)===String(s.mal_id)))existingItem.seasons.push(s);
+            });
+          }
+          if(!existingItem.cv&&o.cv)existingItem.cv=o.cv;
+          if(!existingItem.desc&&o.desc)existingItem.desc=o.desc;
+          if(!existingItem.cats&&o.cats.length)existingItem.cats=o.cats;
+          if(!existingItem.episodes&&o.episodes)existingItem.episodes=o.episodes;
+          if(!existingItem.year&&o.year)existingItem.year=o.year;
+          if(!existingItem.mal&&o.mal)existingItem.mal=o.mal;
+          save();
+          appAlert("Temporada añadida al anime existente en Visto (por título).");
+          seasonalFromInfo=false;seasonalMode=false;seasonalCurrentMal=null;seasonalInfoMal=null;$("bUp").disabled=false;$("bUp").style.opacity="1";$("lbCovers").style.display="";close("ovForm");render(false);return;
+        }
+      }
+    }
     items.push({id:Date.now()+""+Math.random().toString(36).slice(2,5),a:Date.now(),...o});
     0&&console.log("✅ Nuevo anime creado manualmente:", t);
   }
-  save();st=o.st;close("ovForm");render(false);
+  save();if(!formViewWs)st=o.st;seasonalFromInfo=false;seasonalMode=false;seasonalCurrentMal=null;seasonalInfoMal=null;$("bUp").disabled=false;$("bUp").style.opacity="1";$("lbCovers").style.display="";close("ovForm");render(false);
 };
-
-const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
 
 function cleanExistingDescriptions(){
   let cleaned=0;
@@ -1851,7 +2409,7 @@ $("bGo").onclick=async()=>{
   const ents=parseList($("bulkTx").value);if(!ents.length)return;
   const added=ents.filter(n=>!items.some(i=>i.t.toLowerCase()===n.t.toLowerCase())).map(n=>({id:Date.now()+Math.random().toString(36).slice(2,6),a:Date.now(),t:n.t,cats:n.cats&&n.cats.length>0?n.cats:[],st:n.st,cv:null,cvManual:false}));
   ents.forEach(n=>{const e=items.find(i=>i.t.toLowerCase()===n.t.toLowerCase());if(e&&(!e.cats||e.cats.length===0)&&n.cats&&n.cats.length>0)e.cats=n.cats});items.push(...added);save();st="Visto";render();$("bulkTx").value="";
-  if(bulkRunning){$("bMsg").textContent=added.length+" añadidos. Ya hay una búsqueda en curso — se completarán desde ⚙️ → Buscar portadas.";return}
+  if(bulkRunning){$("bMsg").textContent=added.length+" añadidos. Ya hay una búsqueda en curso — se completarán desde ⚙️ → Buscar Datos.";return}
   bulkCancel=false;
   bulkRunning=true;
   try{wakeLock=await navigator.wakeLock.request("screen")}catch(e){}
@@ -1936,7 +2494,7 @@ $("bDl").onclick=async()=>{
       zip.file("[Content_Types].xml",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>');
       zip.file("_rels/.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>');
       zip.file("word/_rels/document.xml.rels",'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"></Relationships>');
-      const blob=await zip.generateAsync({type:"blob"});
+      const blob=await zip.generateAsync({type:"blob",mimeType:"application/vnd.openxmlformats-officedocument.wordprocessingml.document"});
       const a=document.createElement("a");
       a.href=URL.createObjectURL(blob);
       a.download="anime-visto.docx";
@@ -1952,7 +2510,7 @@ $("bDl").onclick=async()=>{
 
 0&&console.log("🚀 Aplicación cargada. Sistema de logs activo.");
 0&&console.log("ℹ️ Abre un anime y haz clic en 'Buscar Datos' para ver los logs.");
-console.log("ℹ️ O haz clic en 'Buscar portadas para todos' para ver el proceso masivo.");
+console.log("ℹ️ O haz clic en 'Buscar Datos para todos' para ver el proceso masivo.");
 function migrateCategories(){
   let migrated=0;
   items.forEach(i=>{
@@ -2002,7 +2560,9 @@ function migrateAdded(){
   if(migrated>0){save();0&&console.log("🕐 Fechas de añadido inicializadas:",migrated)}
 }
 migrateAdded();
-render();
+try{seasonalMode=localStorage.getItem("anime-seasonal")==="true"}catch(e){}
+if(seasonalMode)toggleSeasonalMode();
+else render();
 idbOpen().then(async db=>{
   coverDb=db;await idbLoadAll();
   for(const k in coverCache){try{coverDb.transaction("covers","readwrite").objectStore("covers").put(coverCache[k],k)}catch(e){}}
