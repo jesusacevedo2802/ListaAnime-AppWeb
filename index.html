@@ -956,13 +956,15 @@ $("seasonsInfo").addEventListener("mousemove",e=>{
   if(longPressTimer){clearTimeout(longPressTimer);longPressTimer=null}
   longPressTarget=null;
 });
-function showSeasonMenu(li){
+async function showSeasonMenu(li){
   if(formViewWs)return;
+  const i=items.find(x=>x.id===editId);
+  if(i&&i.st==="Viendo")return;
   const malId=li.dataset.mal;
   const currentStatus=seasonProgress[malId]||"completed";
   const newStatus=currentStatus==="watching"?"completed":"watching";
   const label=newStatus==="watching"?"Pasar a Viendo":"Pasar a Visto";
-  const confirmed=confirm(`${label} esta temporada?`);
+  const confirmed=await appConfirm(label);
   if(confirmed){
     seasonProgress[malId]=newStatus;
     if(newStatus==="completed"){
@@ -1078,6 +1080,7 @@ $("fName").oninput=e=>{
               $("fName").value=s.dataset.title;
               $("suggestions").style.display="none";
               prev();
+              $("bFind").click();
             };
           });
         }else{
@@ -1112,7 +1115,7 @@ function openForm(id){
   $("fDesc").value=i?i.desc||"":"";
   cover=i?i.cv:null;coverManual=i?i.cvManual||false:false;coverDisp=null;coverPick=null;
   let viewWs=null;
-  if(i&&st==="Viendo"&&i.st!=="Viendo"&&hasWatchingProgress(i)&&i.seasons){
+  if(i&&i.st!=="Viendo"&&hasWatchingProgress(i)&&i.seasons){
     viewWs=i.seasons.find(s=>i.seasonProgress[String(s.mal_id)]==="watching")||null;
     if(viewWs&&viewWs.cv)coverDisp=viewWs.cv;
   }
