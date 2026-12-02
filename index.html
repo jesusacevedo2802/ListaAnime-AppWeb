@@ -79,7 +79,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--ac);box-
 .softac{color:var(--ac);background:rgba(var(--ac-rgb),.14);border-color:rgba(var(--ac-rgb),.4);font-weight:600}
 .softac:hover{background:rgba(var(--ac-rgb),.24);border-color:var(--ac);transform:translateY(-1px)}
 .softac:active{transform:translateY(0) scale(.98)}
-.seas-item{cursor:pointer;border-radius:6px;padding:3px 6px;margin:0 -6px;transition:background .15s,opacity .15s}
+.seas-item{cursor:pointer;border-radius:6px;padding:3px 6px;margin:0 -6px;transition:background .15s,opacity .15s;user-select:none;-webkit-user-select:none}
 .seas-item:hover{background:rgba(124,77,255,.12)}
 .seas-item.sel{background:rgba(var(--ac-rgb),.22);box-shadow:inset 3px 0 0 var(--ac)}
 .seas-item.loading{opacity:.5;pointer-events:none}
@@ -963,7 +963,7 @@ async function showSeasonMenu(li){
   const malId=li.dataset.mal;
   const currentStatus=seasonProgress[malId]||"completed";
   const newStatus=currentStatus==="watching"?"completed":"watching";
-  const label=newStatus==="watching"?"Pasar a Viendo":"Pasar a Visto";
+  const label=newStatus==="watching"?"¿Estás viendo esta temporada?":"¿Ya viste esta temporada?";
   const confirmed=await appConfirm(label);
   if(confirmed){
     seasonProgress[malId]=newStatus;
@@ -1115,7 +1115,7 @@ function openForm(id){
   $("fDesc").value=i?i.desc||"":"";
   cover=i?i.cv:null;coverManual=i?i.cvManual||false:false;coverDisp=null;coverPick=null;
   let viewWs=null;
-  if(i&&i.st!=="Viendo"&&hasWatchingProgress(i)&&i.seasons){
+  if(i&&st==="Viendo"&&i.st!=="Viendo"&&hasWatchingProgress(i)&&i.seasons){
     viewWs=i.seasons.find(s=>i.seasonProgress[String(s.mal_id)]==="watching")||null;
     if(viewWs&&viewWs.cv)coverDisp=viewWs.cv;
   }
