@@ -463,6 +463,7 @@ function mainSeasonCount(i){
   return mains.filter(s=>!merged.has(s)).length;
 }
 function totalEpisodes(i){
+  if(i&&(i.episodes==="1"||i.episodes===1))return"1";
   if(i&&i.seasons){
     const sum=i.seasons.filter(isMainSeason).reduce((a,s)=>a+(parseInt(s.episodes)||0),0);
     if(sum>0)return String(sum);
@@ -479,8 +480,8 @@ function seasonsInfoHTML(seasons){
   const mains=seasons.filter(isMainSeason);
   const extras=seasons.filter(s=>!isMainSeason(s));
   const LIMIT=6;
-  const item=s=>`<li class="seas-item" data-mal="${s.mal_id||""}" data-name="${esc(s.name)}" title="Click para ver la info de esta parte">${esc(s.name)}${s.episodes&&s.episodes!=="0"?" - "+s.episodes+" episodios":s.air?" - En emisión":""}</li>`;
-  const extraItem=s=>`<li class="seas-item" data-mal="${s.mal_id||""}" data-name="${esc(s.name)}" title="Click para ver la info de esta parte">${esc(s.name)} - ${seasonTypeLabel(s.type)}${s.type!=="Movie"&&s.episodes&&s.episodes!=="0"?", "+s.episodes+" ep":""}${s.air?" · En emisión":""}</li>`;
+  const item=s=>`<li class="seas-item" data-mal="${s.mal_id||""}" data-name="${esc(s.name)}" data-main="${s.main!==false}" title="Click para ver la info de esta parte">${esc(s.name)}${s.episodes&&s.episodes!=="0"?" - "+s.episodes+" episodios":s.air?" - En emisión":""}</li>`;
+  const extraItem=s=>`<li class="seas-item" data-mal="${s.mal_id||""}" data-name="${esc(s.name)}" data-main="false" title="Click para ver la info de esta parte">${esc(s.name)} - ${seasonTypeLabel(s.type)}${s.type!=="Movie"&&s.episodes&&s.episodes!=="0"?", "+s.episodes+" ep":""}${s.air?" · En emisión":""}</li>`;
   const mainsVis=mains.slice(0,LIMIT),mainsHid=mains.slice(LIMIT);
   const extrasSlots=Math.max(0,LIMIT-mainsVis.length);
   const extrasVis=extras.slice(0,extrasSlots),extrasHid=extras.slice(extrasSlots);
@@ -961,9 +962,11 @@ async function showSeasonMenu(li){
   const i=items.find(x=>x.id===editId);
   if(i&&i.st==="Viendo")return;
   const malId=li.dataset.mal;
+  const isExtra=li.dataset.main==="false";
   const currentStatus=seasonProgress[malId]||"completed";
   const newStatus=currentStatus==="watching"?"completed":"watching";
-  const label=newStatus==="watching"?"¿Estás viendo esta temporada?":"¿Ya viste esta temporada?";
+  const itemLabel=isExtra?"este contenido":"esta temporada";
+  const label=newStatus==="watching"?`¿Estás viendo ${itemLabel}?`:`¿Ya viste ${itemLabel}?`;
   const confirmed=await appConfirm(label);
   if(confirmed){
     seasonProgress[malId]=newStatus;
@@ -2258,6 +2261,56 @@ $("bSave").onclick=async()=>{
     0&&console.log("   - Descripción:", o.desc?"Sí ("+o.desc.length+" caracteres)":"No");
     0&&console.log("   - Episodios:", o.episodes||"N/A");
     0&&console.log("   - Temporadas:", o.seasons?o.seasons.length:"N/A");
+    if(!seasonalFromInfo&&o.st==="Visto"&&o.mal){
+      const existsByMal=items.some(x=>x.id!==editId&&x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(o.mal)));
+      if(existsByMal){
+        const existingItem=items.find(x=>x.id!==editId&&x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(o.mal)));
+        if(existingItem){
+          if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+          existingItem.seasonProgress[o.mal]="completed";
+          if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+          if(o.seasons){
+            o.seasons.forEach(s=>{
+              if(!existingItem.seasons.some(x=>String(x.mal_id)===String(s.mal_id)))existingItem.seasons.push(s);
+            });
+          }
+          if(!existingItem.cv&&o.cv)existingItem.cv=o.cv;
+          if(!existingItem.desc&&o.desc)existingItem.desc=o.desc;
+          if(!existingItem.cats&&o.cats.length)existingItem.cats=o.cats;
+          if(!existingItem.episodes&&o.episodes)existingItem.episodes=o.episodes;
+          if(!existingItem.year&&o.year)existingItem.year=o.year;
+          if(!existingItem.mal&&o.mal)existingItem.mal=o.mal;
+          items=items.filter(x=>x.id!==editId);
+          save();
+          appAlert("Anime integrado al item principal.");
+          close("ovForm");render(false);return;
+        }
+      }
+      const existsByTitle=items.some(x=>x.id!==editId&&norm(x.t)===norm(t));
+      if(existsByTitle){
+        const existingItem=items.find(x=>x.id!==editId&&norm(x.t)===norm(t));
+        if(existingItem){
+          if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+          existingItem.seasonProgress[o.mal]="completed";
+          if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+          if(o.seasons){
+            o.seasons.forEach(s=>{
+              if(!existingItem.seasons.some(x=>String(x.mal_id)===String(s.mal_id)))existingItem.seasons.push(s);
+            });
+          }
+          if(!existingItem.cv&&o.cv)existingItem.cv=o.cv;
+          if(!existingItem.desc&&o.desc)existingItem.desc=o.desc;
+          if(!existingItem.cats&&o.cats.length)existingItem.cats=o.cats;
+          if(!existingItem.episodes&&o.episodes)existingItem.episodes=o.episodes;
+          if(!existingItem.year&&o.year)existingItem.year=o.year;
+          if(!existingItem.mal&&o.mal)existingItem.mal=o.mal;
+          items=items.filter(x=>x.id!==editId);
+          save();
+          appAlert("Anime integrado al item principal (por título).");
+          close("ovForm");render(false);return;
+        }
+      }
+    }
     Object.assign(items.find(i=>i.id===editId),o);
     0&&console.log("✅ Anime actualizado manualmente:", t, "(ID:", editId, ")");
   }else{
@@ -2313,6 +2366,54 @@ $("bSave").onclick=async()=>{
           save();
           appAlert("Temporada añadida al anime existente en Visto (por título).");
           seasonalFromInfo=false;seasonalMode=false;seasonalCurrentMal=null;seasonalInfoMal=null;$("bUp").disabled=false;$("bUp").style.opacity="1";$("lbCovers").style.display="";close("ovForm");render(false);return;
+        }
+      }
+    }
+    if(!seasonalFromInfo&&o.st==="Visto"&&o.mal){
+      const existsByMal=items.some(x=>x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(o.mal)));
+      if(existsByMal){
+        const existingItem=items.find(x=>x.seasons&&x.seasons.some(s=>String(s.mal_id)===String(o.mal)));
+        if(existingItem){
+          if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+          existingItem.seasonProgress[o.mal]="completed";
+          if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+          if(o.seasons){
+            o.seasons.forEach(s=>{
+              if(!existingItem.seasons.some(x=>String(x.mal_id)===String(s.mal_id)))existingItem.seasons.push(s);
+            });
+          }
+          if(!existingItem.cv&&o.cv)existingItem.cv=o.cv;
+          if(!existingItem.desc&&o.desc)existingItem.desc=o.desc;
+          if(!existingItem.cats&&o.cats.length)existingItem.cats=o.cats;
+          if(!existingItem.episodes&&o.episodes)existingItem.episodes=o.episodes;
+          if(!existingItem.year&&o.year)existingItem.year=o.year;
+          if(!existingItem.mal&&o.mal)existingItem.mal=o.mal;
+          save();
+          appAlert("Anime integrado al item principal.");
+          close("ovForm");render(false);return;
+        }
+      }
+      const existsByTitle=items.some(x=>norm(x.t)===norm(t));
+      if(existsByTitle){
+        const existingItem=items.find(x=>norm(x.t)===norm(t));
+        if(existingItem){
+          if(!existingItem.seasonProgress)existingItem.seasonProgress={};
+          existingItem.seasonProgress[o.mal]="completed";
+          if(!Array.isArray(existingItem.seasons))existingItem.seasons=[];
+          if(o.seasons){
+            o.seasons.forEach(s=>{
+              if(!existingItem.seasons.some(x=>String(x.mal_id)===String(s.mal_id)))existingItem.seasons.push(s);
+            });
+          }
+          if(!existingItem.cv&&o.cv)existingItem.cv=o.cv;
+          if(!existingItem.desc&&o.desc)existingItem.desc=o.desc;
+          if(!existingItem.cats&&o.cats.length)existingItem.cats=o.cats;
+          if(!existingItem.episodes&&o.episodes)existingItem.episodes=o.episodes;
+          if(!existingItem.year&&o.year)existingItem.year=o.year;
+          if(!existingItem.mal&&o.mal)existingItem.mal=o.mal;
+          save();
+          appAlert("Anime integrado al item principal (por título).");
+          close("ovForm");render(false);return;
         }
       }
     }
