@@ -333,7 +333,15 @@ const coverMem={},coverKnown=new Set(),coverQueued=new Set(),coverQueue=[],cover
 const fmtDur=ms=>{const s=Math.max(1,Math.round(ms/1000));if(s<90)return"~"+s+" s";const m=Math.round(s/60);if(m<90)return"~"+m+" min";return"~"+(Math.floor(m/60))+" h "+(m%60)+" min"};
 let coverDb=null,coverWorkers=0,coverPruned=0,coversReady=HAS_CACHES;
 const covOf=i=>i?coverMem[i.cv]||i.cv:null;
-const cvHtml=i=>{const c=covOf(i);return c?`<img class="cvimg" loading="lazy" decoding="async" src="${esc(c)}" alt="">`:esc(i.t[0].toUpperCase())};
+const cvHtml=i=>{const c=covOf(i);return c?`<img class="cvimg" loading="lazy" decoding="async" src="${esc(c)}" alt="" onerror="coverFallback(this)">`:esc(i.t[0].toUpperCase())};
+function coverFallback(img){
+  const el=img.closest(".it"),it=el&&items.find(i=>i.id===el.dataset.id);
+  const u=it?dispFor(it).cv:null;
+  if(!u||img.dataset.fb)return;
+  img.dataset.fb="1";
+  if(coverMem[u]){img.onerror=null;img.src=coverMem[u];return}
+  idbGet(u).then(v=>{if(v){coverMem[u]=v;img.onerror=null;img.src=v}});
+}
 const curCover=()=>cover?coverMem[cover]||cover:null;
 const dispCover=()=>{const c=coverDisp||cover;return c?coverMem[c]||c:null};
 function idbOpen(){return new Promise(res=>{try{const r=indexedDB.open("anime-covers",1);r.onupgradeneeded=()=>r.result.createObjectStore("covers");r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}})}
@@ -381,16 +389,19 @@ function prefetchCovers(){
   items.forEach(i=>{add(i.cv);if(i.seasons)i.seasons.forEach(s=>add(s.cv))});
   (seasonalItems||[]).forEach(i=>add(i.cv||i.img));
 }
-function swapCachedCovers(){
-  if(HAS_CACHES)return;
-  document.querySelectorAll("#grid .it").forEach(el=>{
-    const img=el.querySelector(".cvimg");if(!img)return;
-    const it=items.find(i=>i.id===el.dataset.id);
-    const dc=it?dispFor(it).cv:null;if(!dc)return;
-    const apply=v=>{if(v&&img.src!==v){coverMem[dc]=v;img.src=v}};
-    if(coverMem[dc])apply(coverMem[dc]);
-    else if(!coverQueued.has(dc)&&!coverFailed.has(dc))idbGet(dc).then(apply);
-  });
+async function swapCachedCovers(){
+  const nodes=[...document.querySelectorAll("#grid .it")].map(el=>({
+    img:el.querySelector(".cvimg"),it:items.find(i=>i.id===el.dataset.id)
+  })).filter(x=>x.img);
+  for(const {img,it} of nodes){
+    const dc=it?dispFor(it).cv:null;if(!dc)continue;
+    const apply=v=>{if(v&&img.src!==v){coverMem[dc]=v;img.onerror=null;img.src=v}};
+    if(coverMem[dc]){apply(coverMem[dc]);continue}
+    if(HAS_CACHES){
+      try{const c=await caches.open(IMG_CACHE);if(await c.match(new Request(dc,{mode:"no-cors"})))continue}catch(e){}
+    }
+    if(!coverQueued.has(dc)&&!coverFailed.has(dc))idbGet(dc).then(apply);
+  }
 }
 const scrollMem={},viewKey=()=>st+"|"+[...catSel].sort().join(",");
 let lastViewKey=null,_scrollT=null,scrollLock=false;
@@ -2649,13 +2660,14 @@ try{seasonalMode=localStorage.getItem("anime-seasonal")==="true"}catch(e){}
 if(seasonalMode)toggleSeasonalMode();
 else render();
 // Arranque de caché de portadas: sin lectura ni reescritura masiva
-if(HAS_CACHES){
-  setTimeout(prefetchCovers,250);
-}else{
-  idbOpen().then(async db=>{
-    coverDb=db;await idbLoadKeys();coversReady=true;swapCachedCovers();prefetchCovers();
-  });
-}
+if(HAS_CACHES)setTimeout(prefetchCovers,250);
+idbOpen().then(async db=>{
+  coverDb=db;
+  if(!HAS_CACHES)await idbLoadKeys();
+  coversReady=true;
+  swapCachedCovers();
+  if(!HAS_CACHES)prefetchCovers();
+});
 </script>
 </body>
 </html>
